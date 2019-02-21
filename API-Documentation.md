@@ -3,7 +3,7 @@ When a worker first comes online, it must retrieve and store its id by hitting `
 Next, it should get a batch by hitting `https://blogspot-comments-master.herokuapp.com/worker/getBatch?id=[ID]`
 This response will be json-formatted, containing a batch id and a randomKey. Example: {"batchID": "7", "randomKey": "3847"}
 
-Now, the worker should refer to its copy of the domain list, and retrieve the posts and comments for blogs on lines id*500 to (((id+1)*500)-1) for a file where line count starts at 0.
+Now, the worker should refer to its copy of the domain list, and retrieve the posts and comments for blogs on lines `((id-1)*500)` to `((id*500)-1)` for a file where line count starts at 0.
 
 If the worker comes across any blogs that have more than 450 posts, it should immediately abort collection of that blog and submit the blog as an exclusion. This can be done by hitting `https://blogspot-comments-master.herokuapp.com/worker/submitExclusion?id=[worker id]&batchID=[batch id]&randomKey=[batch randomKey]&exclusion=[excluded blog name (subdomain-only)]`
 
