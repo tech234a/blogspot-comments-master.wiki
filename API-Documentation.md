@@ -9,6 +9,8 @@ If the worker comes across any blogs that have more than 450 posts, it should im
 
 The deleted and private blog endpoints work similarly to the exclusion endpoint. Deleted blog endpoint: `https://blogspot-comments-master.herokuapp.com/worker/submitDeleted?id=[worker id]&batchID=[batch id]&randomKey=[batch randomKey]&deleted=[deleted blog name (subdomain-only)]` Private blog endpoint: `https://blogspot-comments-master.herokuapp.com/worker/submitPrivate?id=[worker id]&batchID=[batch id]&randomKey=[batch randomKey]&private=[private blog name (subdomain-only)]`
 
-Finally, when the worker is finally done with a batch (and has submitted any necessary exclusions, deletions, or private blogs), it should hit `https://blogspot-comments-master.herokuapp.com/worker/updateStatus?id=[worker id]&batchID=[batch id]&randomKey=[batch randomKey]&status=c`. A pre-signed IAS3 URL to PUT files to (expiration: 300 (seconds I think)) will be returned. (It can use `status=f` to indicate batch failure.)
+Finally, when the worker is finally done with a batch (and has submitted any necessary exclusions, deletions, or private blogs), it should hit `https://blogspot-comments-master.herokuapp.com/worker/getUploadURL?id=[worker id]&batchID=[batch id]&randomKey=[randomKey]`. This will return a URL to upload the file to via `PUT`.
+
+Once the file has been uploaded, hit `https://blogspot-comments-master.herokuapp.com/worker/updateStatus?id=[worker id]&batchID=[batch id]&randomKey=[batch randomKey]&status=c`. This will verify the file has been uploaded. (You can use `status=f` to indicate batch failure, returning the batch to the pool.)
 
 Unless otherwise specified above, requests will return either `Success` or `Fail`.
